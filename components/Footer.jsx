@@ -1,0 +1,95 @@
+import Link from "next/link";
+import Logo from "@/components/brand/Logo";
+import { navLinks, siteConfig } from "@/lib/site-data";
+import Button from "./Button";
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-fox-green-dark text-cream mt-auto relative overflow-hidden grain">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-sage/5 blob-sage blur-3xl" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 mb-16">
+          <div className="md:col-span-5">
+            <Logo
+              layout="stacked"
+              variant="light"
+              size="md"
+              emblemSize={88}
+              className="items-start"
+              wordmarkAlign="left"
+            />
+            <p className="font-script text-xl text-gold-light mt-4 mb-2">
+              {siteConfig.tagline}
+            </p>
+            <p className="text-cream/60 text-sm leading-relaxed max-w-sm font-body">
+              {siteConfig.location} · {siteConfig.serviceArea}
+            </p>
+            <div className="mt-8">
+              <Button href="/contact" variant="gold" size="sm">
+                Let&apos;s Talk
+              </Button>
+            </div>
+          </div>
+
+          <div className="md:col-span-3">
+            <h3 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-5">
+              Navigate
+            </h3>
+            <ul className="space-y-3">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-cream/65 hover:text-cream text-sm font-body transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <h3 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-5">
+              Reach Wes
+            </h3>
+            <ul className="space-y-3 text-sm font-body">
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="text-cream/65 hover:text-cream transition-colors"
+                >
+                  {siteConfig.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
+                  className="text-cream/65 hover:text-cream transition-colors"
+                >
+                  {siteConfig.phone}
+                </a>
+              </li>
+            </ul>
+            <p className="mt-8 font-script text-xl text-cream/50 italic">
+              People first. Service second. Profits third.
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <p className="text-cream/40 text-xs font-sans">
+            © {currentYear} {siteConfig.name}
+          </p>
+          <p className="text-cream/30 text-xs font-body max-w-md text-right">
+            Trust before transaction · Conversation before presentation ·
+            Problems before products · Relationships before rates
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

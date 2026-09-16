@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --fox-green: #0c4b45;
+  --fox-green-dark: #062925;
+  --fox-green-mid: #0f5c54;
+  --sage: #8fa89a;
+  --sage-light: #b5c9be;
+  --sage-muted: #d4dfd8;
+  --gold: #b8956b;
+  --gold-light: #d4b896;
+  --gold-glow: rgba(184, 149, 107, 0.35);
+  --cream: #faf7f2;
+  --cream-dark: #f0ebe3;
+  --charcoal: #2d3436;
+  --charcoal-light: #5c6670;
+}
+
+@theme inline {
+  --color-fox-green: var(--fox-green);
+  --color-fox-green-dark: var(--fox-green-dark);
+  --color-fox-green-mid: var(--fox-green-mid);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-muted: var(--sage-muted);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --font-display: var(--font-fraunces);
+  --font-serif: var(--font-libre-baskerville);
+  --font-sans: var(--font-dm-sans);
+  --font-body: var(--font-source-sans);
+  --font-script: var(--font-caveat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-fraunces), var(--font-libre-baskerville), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background-color: var(--sage-light);
+  color: var(--fox-green-dark);
+}
+
+/* Subtle paper grain */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Organic blob backgrounds */
+.blob-sage {
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+}
+
+.blob-gold {
+  border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+}
+
+/* Speech bubble */
+.speech-bubble {
+  position: relative;
+  border-radius: 1.75rem;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 2rem;
+  width: 20px;
+  height: 20px;
+  background: inherit;
+  border-bottom-left-radius: 4px;
+  transform: rotate(-45deg);
+}
+
+.speech-bubble-dark::after {
+  background: var(--fox-green-dark);
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee 55s linear infinite;
+}
+
+/* Float */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 7s ease-in-out 1s infinite;
+}
+
+/* Fade up on load */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Gold glow CTA */
+.glow-gold {
+  box-shadow: 0 0 0 0 var(--gold-glow);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.glow-gold:hover {
+  box-shadow: 0 8px 32px var(--gold-glow);
+  transform: translateY(-1px);
+}
+
+/* Cutout-style headline accent */
+.headline-accent {
+  background: linear-gradient(135deg, var(--sage-light), var(--gold-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section divider wave */
+.section-wave {
+  clip-path: ellipse(120% 100% at 50% 100%);
+}
