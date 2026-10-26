@@ -2,17 +2,55 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
 import Icon from "@/components/Icon";
-import { industries } from "@/lib/site-data";
+import SectionHeading from "@/components/SectionHeading";
+import { primaryIndustries, secondaryIndustries } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Industries",
   description:
-    "Payment processing and POS solutions for restaurants, retail, automotive, farm and ranch, home services, medical practices, and more.",
-};
+    "Payment processing and POS for firearms and FFL dealers, restaurants, and service-based businesses, plus retail, automotive, farm and ranch, and medical practices.",
+  path: "/industries",
+});
 
-// Varied block widths give the grid rhythm; indexes 0 and 3 run double-wide so
-// the seven cards resolve into three even rows on desktop.
-const wideIndexes = [0, 3];
+const panelThemes = [
+  {
+    panel: "bg-fox-green border-fox-green",
+    title: "text-cream",
+    body: "text-cream/75",
+    eyebrow: "text-gold-light",
+    tile: "bg-gold text-fox-green-dark",
+    chip: "bg-cream/10 text-cream/85",
+    card: "bg-cream/5 border-cream/10",
+    cardTitle: "text-gold-light",
+    cardBody: "text-cream/70",
+    button: "gold",
+  },
+  {
+    panel: "bg-white border-sage/25",
+    title: "text-fox-green",
+    body: "text-charcoal-light",
+    eyebrow: "text-gold",
+    tile: "bg-fox-green text-gold-light",
+    chip: "bg-cream border border-sage/25 text-fox-green/80",
+    card: "bg-cream/70 border-sage/20",
+    cardTitle: "text-fox-green",
+    cardBody: "text-charcoal-light",
+    button: "primary",
+  },
+  {
+    panel: "bg-cream-dark border-sage/25",
+    title: "text-fox-green",
+    body: "text-charcoal-light",
+    eyebrow: "text-gold",
+    tile: "bg-fox-green text-gold-light",
+    chip: "bg-white border border-sage/25 text-fox-green/80",
+    card: "bg-white border-sage/20",
+    cardTitle: "text-fox-green",
+    cardBody: "text-charcoal-light",
+    button: "primary",
+  },
+];
 
 export default function IndustriesPage() {
   return (
@@ -20,74 +58,139 @@ export default function IndustriesPage() {
       <PageHero
         label="Industries"
         title="Every business takes payments a little differently."
-        subtitle="We've built deep experience across these industries—and if yours isn't listed, that doesn't mean we can't help."
+        subtitle="We go deepest in three industries. If yours isn't one of them, that doesn't mean we can't help."
       />
 
       <section className="py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 sm:auto-rows-fr">
-            {industries.map((industry, i) => {
-              const isWide = wideIndexes.includes(i);
-              const isDark = i === 0;
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-8">
+          {primaryIndustries.map((industry, i) => {
+            const t = panelThemes[i % panelThemes.length];
+            const flip = i % 2 === 1;
 
-              return (
-                <Reveal
-                  key={industry.slug}
-                  delay={i * 0.05}
-                  className={isWide ? "sm:col-span-2" : ""}
+            return (
+              <Reveal key={industry.slug}>
+                <article
+                  id={industry.slug}
+                  className={`relative isolate overflow-hidden scroll-mt-24 rounded-[2.25rem] border p-7 sm:p-10 lg:p-14 ${t.panel}`}
                 >
-                  <article
-                    id={industry.slug}
-                    className={`group relative isolate flex h-full flex-col overflow-hidden scroll-mt-28 rounded-[2rem] border p-8 md:p-9 transition-all duration-300 ${
-                      isDark
-                        ? "bg-fox-green border-fox-green hover:border-gold/45"
-                        : "bg-white border-sage/25 hover:border-fox-green/30 hover:shadow-md"
-                    }`}
-                  >
-                    <span
-                      className={`pointer-events-none absolute -right-16 -bottom-20 -z-10 w-56 h-56 blur-2xl transition-transform duration-700 group-hover:scale-110 ${
-                        isDark ? "bg-gold/15 blob-gold" : "bg-sage/15 blob-sage"
-                      }`}
-                    />
+                  {i === 0 && (
+                    <div className="absolute -right-32 -top-32 -z-10 w-[28rem] h-[28rem] bg-gold/10 blob-gold blur-3xl" />
+                  )}
 
-                    <span
-                      className={`grid place-items-center w-12 h-12 flex-shrink-0 rounded-2xl border ${
-                        isDark
-                          ? "bg-cream/10 border-cream/15 text-gold-light"
-                          : "bg-fox-green/5 border-sage/25 text-fox-green"
-                      }`}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+                    <header
+                      className={`lg:col-span-5 ${flip ? "lg:order-2" : ""}`}
                     >
-                      <Icon name={industry.icon} className="w-[1.35rem] h-[1.35rem]" />
-                    </span>
-
-                    <div
-                      className={
-                        isWide
-                          ? "mt-6 md:mt-7 md:flex md:items-start md:gap-10"
-                          : "mt-6 md:mt-7"
-                      }
-                    >
+                      <span
+                        className={`grid place-items-center w-16 h-16 rounded-2xl shadow-sm ${t.tile}`}
+                      >
+                        <Icon name={industry.icon} className="w-7 h-7" />
+                      </span>
+                      <p
+                        className={`mt-7 font-sans text-xs font-bold uppercase tracking-[0.22em] ${t.eyebrow}`}
+                      >
+                        Primary industry
+                      </p>
                       <h2
-                        className={`font-display leading-tight ${
-                          isWide
-                            ? "text-2xl md:text-3xl md:w-2/5 md:flex-shrink-0"
-                            : "text-xl md:text-2xl"
-                        } ${isDark ? "text-cream" : "text-fox-green"}`}
+                        className={`mt-3 font-display text-[2.1rem] sm:text-4xl md:text-5xl leading-[1.05] text-balance ${t.title}`}
                       >
                         {industry.title}
                       </h2>
                       <p
-                        className={`font-body leading-relaxed ${
-                          isWide ? "mt-4 md:mt-0 md:flex-1 text-lg" : "mt-3"
-                        } ${isDark ? "text-cream/75" : "text-charcoal-light"}`}
+                        className={`mt-5 font-body text-base md:text-lg leading-relaxed text-pretty ${t.body}`}
                       >
                         {industry.description}
                       </p>
+                      <ul
+                        className="mt-6 flex flex-wrap gap-2"
+                        aria-label={`${industry.title} businesses we serve`}
+                      >
+                        {industry.who.map((who) => (
+                          <li
+                            key={who}
+                            className={`rounded-full px-3.5 py-1.5 font-sans text-[0.7rem] font-semibold uppercase tracking-wide ${t.chip}`}
+                          >
+                            {who}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-8">
+                        <Button href="/contact" variant={t.button}>
+                          Start a Conversation
+                        </Button>
+                      </div>
+                    </header>
+
+                    <div className={`lg:col-span-7 ${flip ? "lg:order-1" : ""}`}>
+                      <p
+                        className={`font-sans text-xs font-bold uppercase tracking-[0.22em] mb-5 ${t.eyebrow}`}
+                      >
+                        Where we help
+                      </p>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {industry.painPoints.map((point) => (
+                          <li
+                            key={point.title}
+                            className={`rounded-2xl border p-5 sm:last:odd:col-span-2 ${t.card}`}
+                          >
+                            <p
+                              className={`font-display text-lg leading-snug ${t.cardTitle}`}
+                            >
+                              {point.title}
+                            </p>
+                            <p
+                              className={`mt-1.5 font-body text-sm leading-relaxed ${t.cardBody}`}
+                            >
+                              {point.body}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  </article>
-                </Reveal>
-              );
-            })}
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        id="more-industries"
+        className="py-16 md:py-24 bg-white scroll-mt-20"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="Also serving"
+            title="Other industries we work with"
+            subtitle="Smaller verticals where the same approach applies: understand the business first, then find the right fit."
+            align="left"
+            className="max-w-2xl!"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 md:gap-5">
+            {secondaryIndustries.map((industry, i) => (
+              <Reveal
+                key={industry.slug}
+                delay={i * 0.05}
+                className={i < 3 ? "lg:col-span-2" : "lg:col-span-3"}
+              >
+                <article
+                  id={industry.slug}
+                  className="h-full scroll-mt-24 rounded-[1.75rem] border border-sage/25 bg-cream/60 p-7 md:p-8"
+                >
+                  <span className="grid place-items-center w-11 h-11 rounded-xl bg-white border border-sage/25 text-fox-green">
+                    <Icon name={industry.icon} className="w-5 h-5" />
+                  </span>
+                  <h3 className="mt-5 font-display text-xl md:text-2xl text-fox-green">
+                    {industry.title}
+                  </h3>
+                  <p className="mt-2 font-body text-charcoal-light leading-relaxed">
+                    {industry.description}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
           </div>
 
           <Reveal>
@@ -96,8 +199,8 @@ export default function IndustriesPage() {
                 Don&apos;t see your industry?
               </h3>
               <p className="text-charcoal-light font-body max-w-xl mx-auto mb-6">
-                If you accept payments and want someone who helps you figure this
-                stuff out, we should talk.
+                If you accept payments and want someone who helps you figure
+                this stuff out, we should talk.
               </p>
               <Button href="/contact" variant="primary">
                 Let&apos;s Talk

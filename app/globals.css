@@ -102,24 +102,6 @@ h3 {
   background: var(--fox-green-dark);
 }
 
-/* Marquee */
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-
-.animate-marquee-slow {
-  animation: marquee 55s linear infinite;
-}
-
 /* Float */
 @keyframes float {
   0%,
@@ -137,6 +119,17 @@ h3 {
 
 .animate-float-delayed {
   animation: float 7s ease-in-out 1s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-float-delayed {
+    animation: none;
+  }
 }
 
 /* Fade up on load */
@@ -184,4 +177,59 @@ h3 {
 /* Section divider wave */
 .section-wave {
   clip-path: ellipse(120% 100% at 50% 100%);
+}
+
+/* Long-form legal copy */
+.legal-prose {
+  color: var(--charcoal-light);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.legal-prose h2 {
+  color: var(--fox-green);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+}
+
+.legal-prose h2:first-child {
+  margin-top: 0;
+}
+
+.legal-prose h3 {
+  color: var(--fox-green);
+  font-size: 1.125rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.legal-prose p + p {
+  margin-top: 1rem;
+}
+
+.legal-prose ul {
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-prose li + li {
+  margin-top: 0.5rem;
+}
+
+.legal-prose li::marker {
+  color: var(--gold);
+}
+
+.legal-prose a {
+  color: var(--fox-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-prose strong {
+  color: var(--charcoal);
+  font-weight: 600;
 }

@@ -1,14 +1,24 @@
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
-import Button from "@/components/Button";
+import Icon from "@/components/Icon";
 import SectionHeading from "@/components/SectionHeading";
-import { pricingOptions } from "@/lib/site-data";
+import CTABand from "@/components/CTABand";
+import { pricingModels, pricingDisclaimer, siteConfig } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Pricing Options",
+export const metadata = pageMetadata({
+  title: "Pricing",
   description:
-    "Traditional processing, compliant surcharge programs, and dual pricing—explained clearly so you can choose what fits your business.",
-};
+    "Traditional, Cash Discount / Dual Pricing, and Compliant Surcharge, explained in plain English so you can choose the pricing model that fits your business.",
+  path: "/pricing",
+});
+
+const wontDo = [
+  "Quote you a rate without understanding your business",
+  "Push Compliant Surcharge or Cash Discount / Dual Pricing when Traditional is the better fit",
+  "Hide fees in fine print or bury costs in your statement",
+  "Promise the lowest rate in town. We promise an honest evaluation.",
+];
 
 export default function PricingPage() {
   return (
@@ -20,67 +30,110 @@ export default function PricingPage() {
       />
 
       <section className="py-16 md:py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="Your options"
-            title="Three ways to think about processing costs"
-            subtitle="We're not a 'lowest rates guaranteed' company. We help you understand what you're actually paying—and whether there's a better structure."
+            title="Three ways to handle the cost of card acceptance"
+            subtitle="We're not a 'lowest rates guaranteed' company. We help you understand what you're actually paying, and whether there's a better structure."
             align="left"
-            className="max-w-none mb-12"
           />
 
-          <div className="space-y-6">
-            {pricingOptions.map((option, i) => (
-              <Reveal key={option.title} delay={i * 0.08}>
-                <article className="rounded-[2rem] bg-white border border-sage/25 p-8 md:p-10 hover:shadow-md transition-shadow">
-                  <span className="font-sans text-xs font-bold uppercase tracking-wider text-gold">
-                    Option {i + 1}
-                  </span>
-                  <h2 className="font-display text-2xl md:text-3xl text-fox-green mt-2 mb-4">
-                    {option.title}
-                  </h2>
-                  <p className="text-charcoal-light leading-relaxed font-body mb-6">
-                    {option.description}
-                  </p>
-                  <div className="rounded-2xl bg-cream border border-sage/20 p-5">
-                    <p className="font-sans text-xs font-bold uppercase tracking-wider text-fox-green mb-1">
-                      Best for
-                    </p>
-                    <p className="text-charcoal-light font-body text-sm">
-                      {option.bestFor}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <ul className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {pricingModels.map((model, i) => (
+              <li key={model.id} id={model.id} className="scroll-mt-28">
+                <Reveal delay={i * 0.08} className="h-full">
+                  <article className="flex h-full flex-col rounded-[2rem] bg-white border border-sage/25 p-7 md:p-8">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="grid place-items-center w-12 h-12 rounded-2xl bg-fox-green text-gold-light">
+                        <Icon name={model.icon} className="w-[1.35rem] h-[1.35rem]" />
+                      </span>
+                      <span className="rounded-full bg-gold/15 px-3 py-1 font-sans text-[0.7rem] font-bold uppercase tracking-wider text-fox-green">
+                        {model.whoPays}
+                      </span>
+                    </div>
 
-          <Reveal delay={0.2}>
-            <div className="mt-16 rounded-[2rem] bg-fox-green text-cream p-8 md:p-10">
-              <h3 className="font-display text-2xl mb-6">What we won&apos;t do</h3>
-              <ul className="space-y-3 font-body text-cream/80">
-                {[
-                  "Quote you a rate without understanding your business",
-                  "Push surcharge or dual pricing when traditional processing is the better fit",
-                  "Hide fees in fine print or bury costs in your statement",
-                  "Guarantee the lowest rate in town—we guarantee honest evaluation",
-                ].map((item) => (
+                    <h2 className="mt-6 font-display text-2xl md:text-[1.75rem] text-fox-green leading-tight">
+                      {model.title}
+                    </h2>
+                    <p className="mt-3 font-body text-charcoal-light leading-relaxed">
+                      {model.description}
+                    </p>
+
+                    <dl className="mt-6 divide-y divide-sage/20 border-y border-sage/20">
+                      <div className="py-4">
+                        <dt className="font-sans text-[0.7rem] font-bold uppercase tracking-wider text-gold">
+                          Your customer
+                        </dt>
+                        <dd className="mt-1 font-body text-sm text-charcoal leading-relaxed">
+                          {model.customer}
+                        </dd>
+                      </div>
+                      <div className="py-4">
+                        <dt className="font-sans text-[0.7rem] font-bold uppercase tracking-wider text-gold">
+                          Your business
+                        </dt>
+                        <dd className="mt-1 font-body text-sm text-charcoal leading-relaxed">
+                          {model.merchant}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-auto pt-6">
+                      <div className="rounded-2xl bg-cream border border-sage/20 p-5">
+                        <p className="font-sans text-xs font-bold uppercase tracking-wider text-fox-green mb-1">
+                          Best for
+                        </p>
+                        <p className="text-charcoal-light font-body text-sm leading-relaxed">
+                          {model.bestFor}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+
+          <Reveal>
+            <aside
+              aria-label="Pricing program disclaimer"
+              className="mt-8 rounded-2xl border border-gold/30 bg-gold/5 px-6 py-5 md:px-8"
+            >
+              <p className="font-body text-sm text-charcoal-light leading-relaxed">
+                <strong className="font-sans text-xs font-bold uppercase tracking-wider text-fox-green mr-2">
+                  Please note
+                </strong>
+                {pricingDisclaimer}
+              </p>
+            </aside>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="mt-16 rounded-[2rem] bg-white border border-sage/25 p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+              <h3 className="md:col-span-4 font-display text-3xl text-fox-green leading-tight">
+                What we won&apos;t do
+              </h3>
+              <ul className="md:col-span-8 space-y-3 font-body text-charcoal-light">
+                {wontDo.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="text-gold-light">—</span>
+                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
                     {item}
                   </li>
                 ))}
               </ul>
             </div>
           </Reveal>
-
-          <Reveal className="text-center mt-12">
-            <Button href="/contact" variant="primary" size="lg">
-              Let&apos;s Look at the Numbers
-            </Button>
-          </Reveal>
         </div>
       </section>
+
+      <CTABand
+        className="pt-0!"
+        title="Not sure which pricing model you have now?"
+        body="Send us a statement and we'll show you."
+        primaryLabel="Send Us a Statement"
+        secondaryLabel={`Call ${siteConfig.phone}`}
+        secondaryHref={siteConfig.phoneHref}
+      />
     </>
   );
 }

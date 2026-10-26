@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/brand/Logo";
-import { navLinks, siteConfig } from "@/lib/site-data";
+import { navLinks, legalLinks, siteConfig } from "@/lib/site-data";
 import Button from "./Button";
 
 export default function Footer() {
@@ -34,10 +34,10 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-3">
-            <h3 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-5">
+          <nav className="md:col-span-3" aria-label="Footer navigation">
+            <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-5">
               Navigate
-            </h3>
+            </h2>
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -50,13 +50,21 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           <div className="md:col-span-4">
-            <h3 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-5">
+            <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-5">
               Reach Wes
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm font-body">
+              <li>
+                <a
+                  href={siteConfig.phoneHref}
+                  className="text-cream/80 hover:text-cream transition-colors text-base font-semibold"
+                >
+                  {siteConfig.phone}
+                </a>
+              </li>
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
@@ -65,17 +73,9 @@ export default function Footer() {
                   {siteConfig.email}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                  className="text-cream/65 hover:text-cream transition-colors"
-                >
-                  {siteConfig.phone}
-                </a>
-              </li>
             </ul>
-            <p className="mt-8 font-script text-xl text-cream/50 italic">
-              People first. Service second. Profits third.
+            <p className="mt-8 font-script text-xl text-cream/50">
+              {siteConfig.values}
             </p>
           </div>
         </div>
@@ -84,10 +84,18 @@ export default function Footer() {
           <p className="text-cream/40 text-xs font-sans">
             © {currentYear} {siteConfig.name}
           </p>
-          <p className="text-cream/30 text-xs font-body max-w-md text-right">
-            Trust before transaction · Conversation before presentation ·
-            Problems before products · Relationships before rates
-          </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-cream/50 hover:text-cream text-xs font-sans transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

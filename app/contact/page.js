@@ -3,12 +3,16 @@ import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import { siteConfig } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
-  description:
-    "Start a conversation with Prairie Fox Payment Solutions. Simple form—no giant lead-generation questionnaire.",
-};
+  description: `Start a conversation with Prairie Fox Payment Solutions. Call ${siteConfig.phone} or send a short message and Wes will get back to you personally.`,
+  path: "/contact",
+});
+
+const linkClass =
+  "text-fox-green font-body hover:text-gold transition-colors text-lg break-words";
 
 export default function ContactPage() {
   return (
@@ -32,28 +36,22 @@ export default function ContactPage() {
                 Prefer to call or email?
               </h2>
 
-              <div className="space-y-8">
+              <div className="space-y-4">
                 <div className="rounded-2xl bg-white border border-sage/25 p-6">
                   <p className="font-sans text-xs font-bold uppercase tracking-wider text-gold mb-2">
-                    Email
+                    Phone
                   </p>
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="text-fox-green font-body hover:text-gold transition-colors text-lg"
-                  >
-                    {siteConfig.email}
+                  <a href={siteConfig.phoneHref} className={linkClass}>
+                    {siteConfig.phone}
                   </a>
                 </div>
 
                 <div className="rounded-2xl bg-white border border-sage/25 p-6">
                   <p className="font-sans text-xs font-bold uppercase tracking-wider text-gold mb-2">
-                    Phone
+                    Email
                   </p>
-                  <a
-                    href={`tel:${siteConfig.phone.replace(/\D/g, "")}`}
-                    className="text-fox-green font-body hover:text-gold transition-colors text-lg"
-                  >
-                    {siteConfig.phone}
+                  <a href={`mailto:${siteConfig.email}`} className={linkClass}>
+                    {siteConfig.email}
                   </a>
                 </div>
 
@@ -70,12 +68,11 @@ export default function ContactPage() {
 
                 <div className="rounded-[1.75rem] bg-fox-green/5 border border-fox-green/10 p-7">
                   <p className="font-script text-2xl text-fox-green/80 leading-snug">
-                    &ldquo;I&apos;d be comfortable calling this guy.&rdquo;
+                    Maybe we can, maybe we can&apos;t. Let&apos;s find out.
                   </p>
-                  <p className="text-charcoal-light/70 text-sm font-body mt-4">
-                    That&apos;s the goal. Start a conversation—we&apos;ll
-                    figure out together if there&apos;s something worth
-                    improving.
+                  <p className="text-charcoal-light/80 text-sm font-body mt-4">
+                    A quick conversation is usually enough to tell whether
+                    there&apos;s something worth improving.
                   </p>
                 </div>
               </div>

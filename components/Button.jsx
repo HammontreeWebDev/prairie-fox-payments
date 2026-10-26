@@ -15,8 +15,10 @@ const variants = {
 const sizes = {
   sm: "px-5 py-2.5 text-sm",
   md: "px-7 py-3.5 text-base",
-  lg: "px-9 py-4 text-base md:text-lg",
+  lg: "px-8 sm:px-9 py-4 text-base md:text-lg",
 };
+
+const isNonRoute = (href) => /^(tel:|mailto:|https?:)/.test(href);
 
 export default function Button({
   href,
@@ -26,11 +28,19 @@ export default function Button({
   className = "",
   ...props
 }) {
-  const classes = `inline-flex items-center justify-center font-sans font-bold uppercase tracking-wide rounded-full transition-all duration-200 ${variants[variant]} ${sizes[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center gap-2 text-center font-sans font-bold uppercase tracking-wide rounded-full transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${className}`;
+
+  if (href && isNonRoute(href)) {
+    return (
+      <a href={href} className={classes} {...props}>
+        {children}
+      </a>
+    );
+  }
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} {...props}>
         {children}
       </Link>
     );

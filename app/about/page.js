@@ -2,59 +2,117 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
+import Icon from "@/components/Icon";
 import SectionHeading from "@/components/SectionHeading";
-import { siteConfig, differentiators } from "@/lib/site-data";
+import { siteConfig } from "@/lib/site-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description:
-    "Prairie Fox Payment Solutions—founded by Wes Renard in Fort Worth, Texas. A relationship-driven payment and financial solutions consultant for business owners nationwide.",
-};
+    "Prairie Fox Payment Solutions was founded by Wes Renard, a U.S. Marine Corps veteran and small-business owner with Fort Worth, Texas roots. Hands-on payment consulting with personal involvement.",
+  path: "/about",
+});
+
+const facts = [
+  { icon: "MapPin", title: "Fort Worth roots", body: "Based in Fort Worth, Texas" },
+  { icon: "Medal", title: "Marine Corps veteran", body: "Served in the U.S. Marine Corps" },
+  { icon: "Store", title: "Small-business owner", body: "Knows the owner's side of the counter" },
+  { icon: "Handshake", title: "Hands-on support", body: "In-person installs where practical" },
+];
+
+const isList = [
+  "A relationship-driven consultant for business owners",
+  "Solution agnostic. We find the right tool for the job.",
+  "Hands-on with implementation and ongoing support",
+  "Focused on operations, not just the terminal",
+  "Transparent about pricing options",
+];
+
+const isNotList = [
+  "A faceless credit-card processor or call center",
+  "A high-pressure POS salesperson",
+  "A 'lowest rates guaranteed' company",
+  "A one-size-fits-all technology provider",
+  "A company that disappears after signup",
+];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
         label="About"
-        title={siteConfig.tagline}
-        subtitle="A business advisor that happens to have sophisticated payment capabilities—not a fintech company pretending to be personal."
+        title={siteConfig.positioning}
+        subtitle={`${siteConfig.name} was founded by ${siteConfig.founder} to give business owners a real person in their corner on the money side of the business.`}
       />
 
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <Reveal className="lg:col-span-6">
-              <SectionHeading
-                label="Our story"
-                title="Built for business owners who deserve better."
-                align="left"
-                className="mb-6 max-w-none"
-              />
-              <div className="space-y-4 text-charcoal-light leading-relaxed font-body text-lg">
-                <p>
-                  Prairie Fox was built on a simple belief: business owners
-                  deserve better than a faceless processor and a generic support
-                  queue. They deserve someone who understands their business,
-                  advocates for them, and helps them make smarter decisions
-                  about the money side of operations.
-                </p>
-                <p>
-                  Based in {siteConfig.location} with nationwide capabilities,
-                  we serve independently owned businesses that want a real
-                  relationship—not a quick sale and a disappearing act.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.15} className="lg:col-span-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <Reveal className="lg:col-span-5">
               <div className="relative aspect-[4/5] max-w-md mx-auto rounded-[2rem] overflow-hidden shadow-xl">
                 <Image
                   src="/images/wes-headshot.jpg"
                   alt={`${siteConfig.founder}, founder of ${siteConfig.name}`}
                   fill
                   className="object-cover object-top"
-                  sizes="(max-width: 768px) 100vw, 400px"
+                  sizes="(max-width: 1024px) 100vw, 420px"
                 />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1} className="lg:col-span-7">
+              <SectionHeading
+                label="The founder"
+                title={`Meet ${siteConfig.founder}`}
+                align="left"
+                className="max-w-none! mb-6!"
+              />
+              <div className="space-y-4 text-charcoal-light leading-relaxed font-body text-lg text-pretty">
+                <p>
+                  Wes has Fort Worth roots, served in the U.S. Marine Corps,
+                  and owns a small business himself. He knows what it&apos;s
+                  like to sign the checks, deal with a problem at the register,
+                  and try to make sense of a processing statement.
+                </p>
+                <p>
+                  He built Prairie Fox because he saw too many business owners
+                  stuck with payment providers that treated them like account
+                  numbers.
+                </p>
+                <p>
+                  Wes consults with every client personally and stays involved
+                  after the sale. Where it&apos;s practical, he handles installs
+                  and support in person. If you work with Prairie Fox, Wes is
+                  actually going to be involved.
+                </p>
+              </div>
+
+              <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {facts.map((fact) => (
+                  <li
+                    key={fact.title}
+                    className="flex items-start gap-4 rounded-2xl bg-white border border-sage/25 p-4"
+                  >
+                    <span className="grid place-items-center w-10 h-10 rounded-xl bg-fox-green text-gold-light flex-shrink-0">
+                      <Icon name={fact.icon} className="w-[1.15rem] h-[1.15rem]" />
+                    </span>
+                    <span>
+                      <span className="block font-display text-lg text-fox-green leading-tight">
+                        {fact.title}
+                      </span>
+                      <span className="block mt-0.5 font-body text-sm text-charcoal-light">
+                        {fact.body}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8">
+                <Button href="/contact" variant="primary" size="lg">
+                  Talk to Wes
+                </Button>
               </div>
             </Reveal>
           </div>
@@ -64,15 +122,14 @@ export default function AboutPage() {
       <section className="py-16 md:py-24 bg-cream-dark">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <Reveal>
-            <p className="font-script text-4xl md:text-5xl text-gold mb-6">
-              People first. Service second. Profits third.
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-fox-green/70 mb-5">
+              Our values
             </p>
-            <p className="text-charcoal-light font-body text-lg leading-relaxed mb-4">
-              Prairie Fox is a business owner&apos;s advocate first and a
-              payments company second.
+            <p className="font-script text-4xl md:text-5xl text-gold text-balance">
+              {siteConfig.values}
             </p>
-            <p className="font-display text-xl text-fox-green italic">
-              Maybe we can help. Maybe we can&apos;t. Let&apos;s find out.
+            <p className="mt-5 text-charcoal-light font-body text-lg leading-relaxed">
+              That&apos;s the order we make decisions in.
             </p>
           </Reveal>
         </div>
@@ -81,98 +138,36 @@ export default function AboutPage() {
       <section className="py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Reveal>
+            <Reveal className="h-full">
               <div className="rounded-[2rem] bg-white border border-sage/25 p-8 md:p-10 h-full">
-                <h3 className="font-display text-2xl text-fox-green mb-6">
+                <h2 className="font-display text-2xl text-fox-green mb-6">
                   What Prairie Fox is
-                </h3>
+                </h2>
                 <ul className="space-y-3 text-charcoal-light font-body">
-                  {[
-                    "A relationship-driven consultant for business owners",
-                    "Solution-agnostic—we find the right tool",
-                    "Hands-on with implementation and ongoing support",
-                    "Focused on operations—not just the terminal",
-                    "Transparent about pricing options",
-                  ].map((item) => (
+                  {isList.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-gold font-bold">+</span>
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
             </Reveal>
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="h-full">
               <div className="rounded-[2rem] bg-fox-green text-cream p-8 md:p-10 h-full">
-                <h3 className="font-display text-2xl text-gold-light mb-6">
+                <h2 className="font-display text-2xl text-gold-light mb-6">
                   What Prairie Fox is not
-                </h3>
+                </h2>
                 <ul className="space-y-3 text-cream/80 font-body">
-                  {[
-                    "A faceless credit-card processor or call center",
-                    "A high-pressure POS salesperson",
-                    "A 'lowest rates guaranteed' company",
-                    "A one-size-fits-all technology provider",
-                    "A company that disappears after signup",
-                  ].map((item) => (
+                  {isNotList.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="text-gold-light">—</span>
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full border border-gold-light flex-shrink-0" />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <SectionHeading
-              label="The founder"
-              title={`About ${siteConfig.founder}`}
-              subtitle="If you work with Prairie Fox, Wes is actually going to be involved."
-              className="mb-8"
-            />
-            <div className="space-y-4 text-charcoal-light font-body text-lg leading-relaxed">
-              <p>
-                {siteConfig.founder} built this company because he saw too many
-                business owners stuck with payment providers that treated them
-                like account numbers.
-              </p>
-              <p>
-                Clients have direct access to him—that&apos;s by design. Fort
-                Worth roots, nationwide capabilities, long-term relationship
-                focus.
-              </p>
-            </div>
-            <div className="mt-8">
-              <Button href="/contact" variant="primary" size="lg">
-                Talk to Wes
-              </Button>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading label="How we work" title="Our approach" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {differentiators.map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.05}>
-                <div className="rounded-[1.75rem] bg-cream-dark border border-sage/20 p-7 h-full hover:border-gold/30 transition-colors">
-                  <h3 className="font-display text-lg text-fox-green mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-charcoal-light text-sm font-body leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>

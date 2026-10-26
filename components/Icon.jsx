@@ -1,34 +1,56 @@
 import {
   AppWindow,
   ArrowRightLeft,
+  BadgePercent,
+  Boxes,
+  Briefcase,
   Building2,
+  Calculator,
+  CalendarClock,
   Car,
   ChartLine,
-  CreditCard,
+  ChartPie,
+  Check,
+  ChevronDown,
+  CircleAlert,
+  ClipboardPlus,
+  ContactRound,
   Cpu,
-  CalendarClock,
+  CreditCard,
+  Crosshair,
+  Globe,
   HandCoins,
-  HardHat,
+  Handshake,
   Landmark,
+  LoaderCircle,
+  MapPin,
+  Medal,
+  Phone,
   Puzzle,
   Receipt,
+  Scale,
   ScanBarcode,
   ShoppingBasket,
   ShoppingCart,
   SlidersHorizontal,
   Smartphone,
+  Split,
   Sprout,
   Stethoscope,
+  Store,
+  Tag,
   Tractor,
   TrendingDown,
+  UsersRound,
   UtensilsCrossed,
   Wallet,
   Workflow,
+  Wrench,
 } from "lucide-react";
 
 /**
  * Every icon used anywhere on the site is registered here exactly once.
- * Adding a duplicate glyph to two keys is a bug — one icon, one meaning.
+ * Adding a duplicate glyph to two keys is a bug: one icon, one meaning.
  */
 const registry = {
   // Money-side benefits (home)
@@ -40,25 +62,54 @@ const registry = {
   ChartLine,
   Workflow,
   Cpu,
-  // Solutions
+  // Solutions: Take Payments
   CreditCard,
-  ScanBarcode,
   Smartphone,
   ShoppingCart,
   AppWindow,
   CalendarClock,
   ArrowRightLeft,
+  // Solutions: Run the Business
+  ScanBarcode,
+  Boxes,
+  UsersRound,
+  ChartPie,
+  // Solutions: Connect the Business
+  Calculator,
+  ContactRound,
+  ClipboardPlus,
+  Globe,
   Puzzle,
+  // Solutions: Manage the Money
+  BadgePercent,
+  Briefcase,
   Sprout,
   Receipt,
-  // Industries
+  // Industries: primary
+  Crosshair,
   UtensilsCrossed,
+  Wrench,
+  // Industries: secondary
   ShoppingBasket,
   Car,
   Tractor,
-  HardHat,
   Stethoscope,
   Building2,
+  // Pricing models
+  Tag,
+  Scale,
+  Split,
+  // About: Wes at a glance
+  MapPin,
+  Medal,
+  Store,
+  Handshake,
+  // Interface: header and contact form
+  Phone,
+  ChevronDown,
+  Check,
+  CircleAlert,
+  LoaderCircle,
 };
 
 export default function Icon({ name, className = "w-5 h-5", strokeWidth = 1.5 }) {

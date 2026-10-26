@@ -1,5 +1,5 @@
 /**
- * Prairie Fox wordmark — typography matched to official logo:
+ * Prairie Fox wordmark. Typography matched to the official logo:
  * Libre Baskerville serif, all caps, fox-green with rule line.
  */
 export default function LogoWordmark({
@@ -37,7 +37,7 @@ export default function LogoWordmark({
     align === "left" ? "self-start" : align === "right" ? "self-end" : "self-center";
 
   return (
-    <div className={`flex flex-col ${alignClass} ${className}`}>
+    <span className={`flex flex-col ${alignClass} ${className}`}>
       <span
         className={`font-serif font-bold uppercase leading-none ${primarySize} ${color}`}
       >
@@ -52,6 +52,6 @@ export default function LogoWordmark({
         className={`block h-px mt-2 ${ruleColor} ${ruleAlign} ${size === "sm" ? "w-full" : size === "lg" ? "w-full max-w-[280px]" : "w-full max-w-[200px]"}`}
         aria-hidden="true"
       />
-    </div>
+    </span>
   );
 }

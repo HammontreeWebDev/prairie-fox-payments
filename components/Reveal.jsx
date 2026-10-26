@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 export default function Reveal({
   children,
@@ -9,8 +9,6 @@ export default function Reveal({
   direction = "up",
   once = true,
 }) {
-  const prefersReducedMotion = useReducedMotion();
-
   const offsets = {
     up: { y: 32, x: 0 },
     down: { y: -32, x: 0 },
@@ -20,10 +18,6 @@ export default function Reveal({
   };
 
   const offset = offsets[direction] || offsets.up;
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <motion.div
