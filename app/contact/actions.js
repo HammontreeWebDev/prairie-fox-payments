@@ -1,7 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { deliverLead } from "@/lib/leads";
+import { rateLimit } from "@/lib/rate-limit";
 
+const SUBMISSION_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 };
 const LIMITS = { name: 120, business: 160, email: 254, phone: 32, message: 5000 };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -34,6 +37,15 @@ export async function submitContact(prevState, formData) {
 
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors, values };
+  }
+
+  const requestHeaders = await headers();
+  const ip =
+    requestHeaders.get("x-forwarded-for")?.split(",")[0].trim() ||
+    requestHeaders.get("x-real-ip") ||
+    "unknown";
+  if (!rateLimit(`contact:${ip}`, SUBMISSION_LIMIT).allowed) {
+    return { status: "error", values };
   }
 
   const result = await deliverLead(values);

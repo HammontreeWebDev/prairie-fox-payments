@@ -3,13 +3,18 @@ import Reveal from "@/components/Reveal";
 import Icon from "@/components/Icon";
 import SectionHeading from "@/components/SectionHeading";
 import CTABand from "@/components/CTABand";
-import { pricingModels, pricingDisclaimer, siteConfig } from "@/lib/site-data";
+import {
+  pricingModels,
+  pricingPromises,
+  pricingDisclaimer,
+  siteConfig,
+} from "@/lib/site-data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Pricing",
   description:
-    "Traditional, Cash Discount / Dual Pricing, and Compliant Surcharge, explained in plain English so you can choose the pricing model that fits your business.",
+    "Three ways to save on card processing: Traditional, Cash Discount / Dual Pricing, and Compliant Surcharge. No contracts, next-day funding, and white-glove concierge service.",
   path: "/pricing",
 });
 
@@ -33,7 +38,7 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             label="Your options"
-            title="Three ways to handle the cost of card acceptance"
+            title="Three ways to save"
             subtitle="We're not a 'lowest rates guaranteed' company. We help you understand what you're actually paying, and whether there's a better structure."
             align="left"
           />
@@ -52,9 +57,17 @@ export default function PricingPage() {
                       </span>
                     </div>
 
-                    <h2 className="mt-6 font-display text-2xl md:text-[1.75rem] text-fox-green leading-tight">
+                    <h2 className="mt-6 font-display text-2xl md:text-[1.75rem] text-fox-green leading-tight lg:min-h-[2lh]">
                       {model.title}
                     </h2>
+                    <p className="mt-4 flex items-baseline gap-3 border-y border-dashed border-sage/40 py-3">
+                      <span className="font-display text-4xl text-gold leading-none whitespace-nowrap">
+                        {model.savings}
+                      </span>
+                      <span className="font-sans text-[0.7rem] font-bold uppercase tracking-wider text-charcoal-light">
+                        Average savings
+                      </span>
+                    </p>
                     <p className="mt-3 font-body text-charcoal-light leading-relaxed">
                       {model.description}
                     </p>
@@ -93,6 +106,32 @@ export default function PricingPage() {
               </li>
             ))}
           </ul>
+
+          <Reveal>
+            <section
+              aria-labelledby="every-program"
+              className="mt-8 rounded-[2rem] bg-fox-green text-cream p-7 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8"
+            >
+              <h2
+                id="every-program"
+                className="lg:col-span-3 font-display text-2xl md:text-3xl leading-tight text-balance"
+              >
+                Every program includes
+              </h2>
+              <ul className="lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-cream/15">
+                {pricingPromises.map((promise) => (
+                  <li key={promise.title} className="md:px-7 first:md:pl-0">
+                    <p className="font-display text-xl text-gold-light">
+                      {promise.title}
+                    </p>
+                    <p className="mt-2 font-body text-cream/75 leading-relaxed">
+                      {promise.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
 
           <Reveal>
             <aside

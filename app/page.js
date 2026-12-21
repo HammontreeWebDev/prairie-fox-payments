@@ -7,8 +7,11 @@ import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import Icon from "@/components/Icon";
 import CTABand from "@/components/CTABand";
+import ProofReceipt from "@/components/ProofReceipt";
 import {
   siteConfig,
+  proofPoints,
+  founderLetter,
   problems,
   differentiators,
   primaryIndustries,
@@ -231,21 +234,22 @@ export default function HomePage() {
                   Wes is actually going to be involved.
                 </span>
               </h2>
-              <div className="mt-6 space-y-4 text-charcoal-light leading-relaxed font-body">
-                <p>
-                  {siteConfig.founder} is a U.S. Marine Corps veteran and
-                  small-business owner with Fort Worth roots. He built Prairie
-                  Fox to give business owners a real advocate on the money
-                  side, not a call center and a rate sheet.
+              <blockquote className="mt-7 border-l-2 border-gold pl-5">
+                <p className="font-display text-xl md:text-2xl text-fox-green leading-snug text-pretty">
+                  &ldquo;I&apos;ve worn a few different hats in my life:{" "}
+                  {founderLetter.hats.join(". ")}.&rdquo;
                 </p>
-                <p>
-                  He consults personally, installs in person where practical,
-                  and stays involved long after setup.
-                </p>
-              </div>
+              </blockquote>
+              <p className="mt-6 text-charcoal-light leading-relaxed font-body">
+                {siteConfig.founder} started Prairie Fox because business
+                owners deserve something better than an 800 number, confusing
+                statements, and a sales rep who disappears the moment the
+                paperwork is signed. He consults personally, installs in
+                person where practical, and stays involved long after setup.
+              </p>
               <div className="mt-8">
                 <Button href="/about" variant="primary">
-                  Meet Wes
+                  Read Wes&apos;s story
                 </Button>
               </div>
             </Reveal>
@@ -262,14 +266,10 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 28rem, 32rem"
                   />
                 </div>
-                <div className="absolute -bottom-4 -left-2 sm:-left-4 md:-left-8 bg-fox-green text-cream rounded-2xl px-5 py-4 shadow-lg max-w-[220px]">
-                  <p className="font-sans text-xs uppercase tracking-wider text-gold-light">
-                    Direct access
-                  </p>
-                  <p className="font-display text-lg leading-tight mt-1">
-                    Not a call center. A person.
-                  </p>
-                </div>
+                <ProofReceipt
+                  items={proofPoints.slice(0, 4)}
+                  className="relative -mt-24 ml-auto mr-2 max-w-[16.5rem] -rotate-2 sm:absolute sm:mt-0 sm:mr-0 sm:-bottom-12 sm:-left-8 md:-left-14"
+                />
               </div>
             </Reveal>
           </div>

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Industries",
   description:
-    "Payment processing and POS for firearms and FFL dealers, restaurants, and service-based businesses, plus retail, automotive, farm and ranch, and medical practices.",
+    "Firearms POS with electronic 4473s and bound book integration, FFL-friendly payment processing, restaurant POS, and payments for service businesses, plus retail, automotive, farm and ranch, and medical practices.",
   path: "/industries",
 });
 
@@ -114,7 +114,14 @@ export default function IndustriesPage() {
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-8">
+                      {industry.closing && (
+                        <p
+                          className={`mt-8 font-display text-xl leading-snug text-pretty ${t.title}`}
+                        >
+                          {industry.closing}
+                        </p>
+                      )}
+                      <div className={industry.closing ? "mt-5" : "mt-8"}>
                         <Button href="/contact" variant={t.button}>
                           Start a Conversation
                         </Button>
@@ -125,7 +132,7 @@ export default function IndustriesPage() {
                       <p
                         className={`font-sans text-xs font-bold uppercase tracking-[0.22em] mb-5 ${t.eyebrow}`}
                       >
-                        Where we help
+                        {industry.painPointsLabel ?? "Where we help"}
                       </p>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {industry.painPoints.map((point) => (

@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <LegalPage
       label="Legal"
       title="Privacy Policy"
-      updated="October 26, 2026"
+      updated="December 21, 2026"
       intro="Plain English, and only what this website actually does with your information."
     >
       <p>
@@ -71,11 +71,13 @@ export default function PrivacyPage() {
 
       <h2>How contact-form submissions are handled</h2>
       <p>
-        When you submit the contact form, your information is sent to{" "}
-        {siteConfig.founder} so he can reply to you personally. A copy may be
-        kept as a backup record of your request through the service providers
-        we use to receive and store messages. The form only shows a success
-        message after your submission has been received.
+        When you submit the contact form, your information is emailed to{" "}
+        {siteConfig.founder} at {siteConfig.email} so he can reply to you
+        personally. A copy may also be kept in the customer-management system
+        or other service providers we use to receive and organize messages.
+        The form only shows a success message after your submission has been
+        received. To limit spam, the Site briefly keeps a count of recent
+        submissions from each network address.
       </p>
 
       <h2>How we share information</h2>

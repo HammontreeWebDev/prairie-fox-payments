@@ -14,7 +14,7 @@ export default function TermsPage() {
     <LegalPage
       label="Legal"
       title="Terms of Use"
-      updated="October 26, 2026"
+      updated="December 21, 2026"
       intro="The ground rules for using this website."
     >
       <p>
@@ -39,8 +39,8 @@ export default function TermsPage() {
       <p>
         Nothing on the Site is an offer or commitment to lend or to provide
         funding. Prairie Fox is not a lender and does not make credit
-        decisions. Working capital, merchant cash advances, and similar
-        products are provided by third-party financial partners and are
+        decisions. Merchant cash advances, term loans, SBA loans, lines of
+        credit, and similar products are provided by third-party financial partners and are
         subject to eligibility, underwriting, and approval by those partners.
         A merchant cash advance is not a loan. Costs, terms, and repayment are
         set by the provider in its own agreement.
@@ -50,8 +50,8 @@ export default function TermsPage() {
       <p>
         Traditional, Cash Discount / Dual Pricing, and Compliant Surcharge
         programs are subject to card-brand rules, processor requirements, and
-        applicable federal and state law. Any rates or effective-rate figures
-        on the Site are examples, not guarantees, and should be confirmed with
+        applicable federal and state law. Any rates, effective-rate figures,
+        or average-savings figures on the Site are examples, not guarantees, and should be confirmed with
         your processor. You are responsible for following the rules that apply
         to the program you choose, including required signage and
         disclosures.

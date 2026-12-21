@@ -2,23 +2,21 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import Button from "@/components/Button";
-import Icon from "@/components/Icon";
-import SectionHeading from "@/components/SectionHeading";
-import { siteConfig } from "@/lib/site-data";
+import SectionLabel from "@/components/SectionLabel";
+import ProofReceipt from "@/components/ProofReceipt";
+import { siteConfig, proofPoints, founderLetter } from "@/lib/site-data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About Wes Renard",
   description:
-    "Prairie Fox Payment Solutions was founded by Wes Renard, a U.S. Marine Corps veteran and small-business owner with Fort Worth, Texas roots. Hands-on payment consulting with personal involvement.",
+    "Meet Wes Renard, owner and founder of Prairie Fox Payment Solutions: U.S. Marine Corps veteran, manufacturing leader, and Fort Worth business owner who has helped 100+ businesses with payments since 2023.",
   path: "/about",
 });
 
-const facts = [
-  { icon: "MapPin", title: "Fort Worth roots", body: "Based in Fort Worth, Texas" },
-  { icon: "Medal", title: "Marine Corps veteran", body: "Served in the U.S. Marine Corps" },
-  { icon: "Store", title: "Small-business owner", body: "Knows the owner's side of the counter" },
-  { icon: "Handshake", title: "Hands-on support", body: "In-person installs where practical" },
+const receiptItems = [
+  ...proofPoints,
+  { label: "Direct line", value: siteConfig.phone, href: siteConfig.phoneHref },
 ];
 
 const isList = [
@@ -37,6 +35,37 @@ const isNotList = [
   "A company that disappears after signup",
 ];
 
+function LetterParagraph({ paragraph, index }) {
+  if (paragraph.values) {
+    return (
+      <div className="py-2">
+        <p>{paragraph.lead}</p>
+        <p className="mt-2 font-script text-3xl md:text-4xl text-gold leading-tight text-balance">
+          {siteConfig.values}
+        </p>
+      </div>
+    );
+  }
+
+  if (paragraph.pull) {
+    return (
+      <blockquote className="my-10! border-y border-sage/40 py-8 font-display text-2xl md:text-3xl text-fox-green leading-snug text-pretty">
+        {paragraph.text}
+      </blockquote>
+    );
+  }
+
+  if (index === 0) {
+    return (
+      <p className="text-xl text-charcoal first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-display first-letter:text-[4.25rem] first-letter:leading-[0.8] first-letter:text-fox-green">
+        {paragraph}
+      </p>
+    );
+  }
+
+  return <p>{paragraph}</p>;
+}
+
 export default function AboutPage() {
   return (
     <>
@@ -48,94 +77,69 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <Reveal className="lg:col-span-5">
-              <div className="relative aspect-[4/5] max-w-md mx-auto rounded-[2rem] overflow-hidden shadow-xl">
-                <Image
-                  src="/images/wes-headshot.jpg"
-                  alt={`${siteConfig.founder}, founder of ${siteConfig.name}`}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 1024px) 100vw, 420px"
-                />
-              </div>
-            </Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+            <aside className="lg:col-span-5 lg:sticky lg:top-28">
+              <Reveal>
+                <div className="relative max-w-md mx-auto">
+                  <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-xl">
+                    <Image
+                      src="/images/wes-headshot.jpg"
+                      alt={`${siteConfig.founder}, founder of ${siteConfig.name}`}
+                      fill
+                      priority
+                      className="object-cover object-top"
+                      sizes="(max-width: 1024px) 28rem, 420px"
+                    />
+                  </div>
+                  <ProofReceipt
+                    items={receiptItems}
+                    className="relative -mt-24 ml-auto -mr-1 sm:-mr-8 rotate-2"
+                  />
+                </div>
+              </Reveal>
+            </aside>
 
             <Reveal delay={0.1} className="lg:col-span-7">
-              <SectionHeading
-                label="The founder"
-                title={`Meet ${siteConfig.founder}`}
-                align="left"
-                className="max-w-none! mb-6!"
-              />
-              <div className="space-y-4 text-charcoal-light leading-relaxed font-body text-lg text-pretty">
-                <p>
-                  Wes has Fort Worth roots, served in the U.S. Marine Corps,
-                  and owns a small business himself. He knows what it&apos;s
-                  like to sign the checks, deal with a problem at the register,
-                  and try to make sense of a processing statement.
+              <article className="max-w-2xl">
+                <SectionLabel>The founder</SectionLabel>
+                <h2 className="font-display text-4xl md:text-5xl text-fox-green leading-[1.05]">
+                  {founderLetter.title}
+                </h2>
+                <p className="mt-3 font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold">
+                  {founderLetter.role}
                 </p>
-                <p>
-                  He built Prairie Fox because he saw too many business owners
-                  stuck with payment providers that treated them like account
-                  numbers.
-                </p>
-                <p>
-                  Wes consults with every client personally and stays involved
-                  after the sale. Where it&apos;s practical, he handles installs
-                  and support in person. If you work with Prairie Fox, Wes is
-                  actually going to be involved.
-                </p>
-              </div>
 
-              <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {facts.map((fact) => (
-                  <li
-                    key={fact.title}
-                    className="flex items-start gap-4 rounded-2xl bg-white border border-sage/25 p-4"
-                  >
-                    <span className="grid place-items-center w-10 h-10 rounded-xl bg-fox-green text-gold-light flex-shrink-0">
-                      <Icon name={fact.icon} className="w-[1.15rem] h-[1.15rem]" />
-                    </span>
-                    <span>
-                      <span className="block font-display text-lg text-fox-green leading-tight">
-                        {fact.title}
-                      </span>
-                      <span className="block mt-0.5 font-body text-sm text-charcoal-light">
-                        {fact.body}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                <div className="mt-10 space-y-5 font-body text-lg leading-relaxed text-charcoal-light text-pretty">
+                  {founderLetter.paragraphs.map((paragraph, i) => (
+                    <LetterParagraph
+                      key={i}
+                      paragraph={paragraph}
+                      index={i}
+                    />
+                  ))}
+                </div>
 
-              <div className="mt-8">
-                <Button href="/contact" variant="primary" size="lg">
-                  Talk to Wes
-                </Button>
-              </div>
+                <footer className="mt-10">
+                  <p className="font-script text-5xl text-fox-green leading-none">
+                    {founderLetter.signature}
+                  </p>
+                  <p className="mt-2 font-sans text-sm text-charcoal-light">
+                    {founderLetter.signatureTitle}
+                  </p>
+                </footer>
+
+                <div className="mt-10">
+                  <Button href="/contact" variant="primary" size="lg">
+                    Talk to Wes
+                  </Button>
+                </div>
+              </article>
             </Reveal>
           </div>
         </div>
       </section>
 
       <section className="py-16 md:py-24 bg-cream-dark">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <Reveal>
-            <p className="font-sans text-xs font-bold uppercase tracking-[0.22em] text-fox-green/70 mb-5">
-              Our values
-            </p>
-            <p className="font-script text-4xl md:text-5xl text-gold text-balance">
-              {siteConfig.values}
-            </p>
-            <p className="mt-5 text-charcoal-light font-body text-lg leading-relaxed">
-              That&apos;s the order we make decisions in.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Reveal className="h-full">
