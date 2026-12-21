@@ -7,11 +7,16 @@ export default function SpeechBubble({
   theme,
   logo,
   dark = false,
+  large = false,
   className = "",
 }) {
+  const quoteText = large
+    ? `font-display text-xl md:text-[1.65rem] leading-snug text-pretty ${dark ? "text-cream" : "text-fox-green"}`
+    : `font-body text-base md:text-lg leading-relaxed ${dark ? "text-cream/90" : "text-charcoal-light"}`;
+
   return (
     <figure
-      className={`speech-bubble p-7 md:p-9 flex flex-col h-full ${
+      className={`speech-bubble flex flex-col h-full ${large ? "p-8 md:p-12" : "p-7 md:p-9"} ${
         dark
           ? "speech-bubble-dark bg-fox-green-dark text-cream border border-cream/10"
           : "bg-white text-charcoal border border-sage/25 shadow-sm"
@@ -26,9 +31,7 @@ export default function SpeechBubble({
           {theme}
         </span>
       )}
-      <blockquote
-        className={`text-base md:text-lg leading-relaxed flex-1 font-body ${dark ? "text-cream/90" : "text-charcoal-light"}`}
-      >
+      <blockquote className={`flex-1 ${quoteText}`}>
         <p>&ldquo;{children}&rdquo;</p>
       </blockquote>
       <figcaption className="mt-6 pt-5 border-t border-current/10 flex items-center gap-4">

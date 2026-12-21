@@ -8,10 +8,13 @@ import SectionLabel from "@/components/SectionLabel";
 import Icon from "@/components/Icon";
 import CTABand from "@/components/CTABand";
 import ProofReceipt from "@/components/ProofReceipt";
+import Testimonials from "@/components/Testimonials";
 import {
   siteConfig,
   proofPoints,
   founderLetter,
+  testimonials,
+  testimonialsHeading,
   problems,
   differentiators,
   primaryIndustries,
@@ -276,12 +279,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/*
-        Testimonials: render <Testimonials items={testimonials} /> here
-        (import from "@/components/Testimonials" and `testimonials` from
-        "@/lib/site-data") once real, approved merchant quotes exist.
-        The component renders nothing while the list is empty.
-      */}
+      <Testimonials items={testimonials} {...testimonialsHeading} />
 
       <CTABand
         title="Let's talk about how your business takes payments."

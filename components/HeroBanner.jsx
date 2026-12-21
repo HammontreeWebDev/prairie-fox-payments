@@ -115,20 +115,22 @@ export default function HeroBanner() {
           >
             <Link
               href="/about"
-              className="group relative block focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-3xl"
+              className="group relative flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-3xl"
               aria-label={`Meet ${siteConfig.founder}, the person behind ${siteConfig.name}`}
             >
-              <div className="absolute inset-0 bg-sage/15 blob-sage scale-110 blur-md group-hover:bg-gold/10 transition-colors duration-500" />
-              <div className="relative animate-float group-hover:[animation-play-state:paused] group-hover:scale-[1.02] transition-transform duration-300">
-                <Logo
-                  layout="stacked"
-                  variant="light"
-                  size="lg"
-                  emblemSize={148}
-                  className="drop-shadow-2xl pointer-events-none"
-                />
+              <div className="relative grid place-items-center">
+                <div className="absolute -inset-12 rounded-full bg-sage/15 blur-2xl group-hover:bg-gold/10 transition-colors duration-500" />
+                <div className="relative animate-float group-hover:[animation-play-state:paused] group-hover:scale-[1.02] transition-transform duration-300">
+                  <Logo
+                    layout="stacked"
+                    variant="light"
+                    size="lg"
+                    emblemSize={148}
+                    className="drop-shadow-2xl pointer-events-none"
+                  />
+                </div>
               </div>
-              <p className="relative mt-5 text-right font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light/80 group-hover:text-gold-light transition-colors">
+              <p className="relative mt-10 text-center font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-light/80 group-hover:text-gold-light transition-colors">
                 Meet the person behind the company →
               </p>
             </Link>

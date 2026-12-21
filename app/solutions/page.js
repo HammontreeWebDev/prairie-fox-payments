@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
@@ -16,6 +17,9 @@ export const metadata = pageMetadata({
 });
 
 const groupBackgrounds = ["bg-cream", "bg-white", "bg-cream", "bg-white"];
+const technologyPreviews = technologyPartners
+  .filter((item) => item.image)
+  .slice(0, 3);
 
 export default function SolutionsPage() {
   return (
@@ -66,6 +70,41 @@ export default function SolutionsPage() {
               </li>
             ))}
           </ul>
+
+          <Reveal delay={0.24} className="mt-3 md:mt-4">
+            <Link
+              href="#technology"
+              className="group flex flex-col gap-5 rounded-[1.75rem] border border-dashed border-fox-green/35 p-6 transition-colors duration-300 hover:border-solid hover:border-fox-green/30 hover:bg-white md:flex-row md:items-center md:gap-7 md:px-7 md:py-5"
+            >
+              <span aria-hidden="true" className="flex shrink-0 gap-2">
+                {technologyPreviews.map((item) => (
+                  <span
+                    key={item.name}
+                    className="relative size-14 overflow-hidden rounded-xl border border-sage/25 bg-white"
+                  >
+                    <Image
+                      src={item.image.src}
+                      alt=""
+                      fill
+                      sizes="56px"
+                      className="object-contain p-1.5 mix-blend-multiply"
+                    />
+                  </span>
+                ))}
+              </span>
+              <span className="flex-1">
+                <span className="block font-display text-2xl leading-tight text-fox-green">
+                  Already shopping for hardware?
+                </span>
+                <span className="mt-1.5 block font-body text-sm leading-relaxed text-charcoal-light">
+                  {technologyPartners.map((item) => item.name).join(" · ")}
+                </span>
+              </span>
+              <span className="font-sans text-xs font-bold uppercase tracking-wider text-fox-green transition-transform group-hover:translate-x-1">
+                See the technology ↓
+              </span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

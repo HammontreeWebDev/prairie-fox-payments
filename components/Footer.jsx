@@ -81,9 +81,23 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-cream/10 pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <p className="text-cream/40 text-xs font-sans">
-            © {currentYear} {siteConfig.name}
-          </p>
+          <div className="space-y-1.5 text-cream/40 text-xs font-sans">
+            <p>
+              © {currentYear} {siteConfig.name}
+            </p>
+            <p>
+              Built by{" "}
+              <a
+                href={siteConfig.builtBy.url}
+                target="_blank"
+                rel="noopener"
+                className="text-cream/60 underline decoration-cream/25 underline-offset-2 hover:text-cream hover:decoration-gold transition-colors"
+              >
+                {siteConfig.builtBy.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </p>
+          </div>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
               <li key={link.href}>

@@ -67,6 +67,7 @@ they fit the content. Don't reuse them as filler.
 | Ruled ledger list | Funding options | `app/funding/page.js` |
 | White product tiles with a floor shadow on dark green | Solutions | `TechnologyShowcase` |
 | Sage blob behind portraits | Home, About | `.blob-sage` |
+| Dashed-border jump row with product thumbnails (secondary in-page destination) | Solutions index → `#technology` | `app/solutions/page.js` |
 | Gold dots and dashed rules as markers | Throughout | Tailwind utilities |
 
 ## Icons

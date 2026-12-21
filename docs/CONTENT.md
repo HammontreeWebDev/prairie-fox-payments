@@ -36,8 +36,11 @@ copy below is exempt. Don't "fix" his words.)
   Service-Based Businesses) and the rest secondary.
 - Solutions are grouped by need: Take Payments, Run the Business, Connect the
   Business, Manage the Money.
-- Testimonials and success stories must be real, with written permission. The
-  `Testimonials` component stays unrendered until `testimonials` has real entries.
+- Testimonials and success stories must be real, with written permission.
+  Quotes stay word for word, with only obvious spacing typos fixed. Don't name
+  the client's business until they approve it (use a description like
+  "Restaurant client"). Testimonials appear on the home page after About Wes.
+  One quote gets the featured layout, and two or more become a grid.
 
 ## Approved copy (word for word, change only with Wes's sign-off)
 
